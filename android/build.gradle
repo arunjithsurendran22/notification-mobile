@@ -1,3 +1,5 @@
+// Top-level build.gradle (Project level)
+
 buildscript {
     ext {
         buildToolsVersion = "36.0.0"
@@ -12,10 +14,19 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath("com.android.tools.build:gradle")
+        // ✅ Must define Android Gradle Plugin (AGP) version
+        classpath("com.android.tools.build:gradle:8.6.1")
+
+        // ✅ React Native Gradle plugin
         classpath("com.facebook.react:react-native-gradle-plugin")
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
+
+        // ✅ Kotlin plugin
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
+
+        // ✅ Firebase Google Services plugin
+        classpath("com.google.gms:google-services:4.4.2")
     }
 }
 
+// Required for React Native
 apply plugin: "com.facebook.react.rootproject"
