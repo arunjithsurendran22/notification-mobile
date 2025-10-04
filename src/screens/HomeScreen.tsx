@@ -10,14 +10,12 @@ type NavProp = StackNavigationProp<RootStackParamList, "Home">;
 export default function HomeScreen() {
   const navigation = useNavigation<NavProp>();
 
-  // 🔹 Show FCM Token
   const showToken = async () => {
     const token = await messaging().getToken();
     console.log("✅ Current FCM Token:", token);
     Alert.alert("FCM Token", token);
   };
 
-  // 🔹 Simulate
   const simulateNewOrder = () => {
     navigation.navigate("Order", { orderId: "12345" });
   };
@@ -25,10 +23,7 @@ export default function HomeScreen() {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>🏠 Home Screen</Text>
-      <Button
-        title="Go to Test Order"
-        onPress={() => navigation.navigate("Order", { orderId: "12345" })}
-      />
+      <Button title="Go to Test Order" onPress={() => navigation.navigate("Order", { orderId: "12345" })} />
       <View style={{ marginTop: 20 }}>
         <Button title="📲 Show My FCM Token" onPress={showToken} />
       </View>
